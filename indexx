@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fly Tickets</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:#f5f7fb
+}
+
+header 
+{
+    position: sticky;
+    top: 0;
+    background: #fff;
+    padding: 10px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    z-index: 1000;
+}
+
+.logo{
+    font-weight:600;
+    font-size:22px;
+    color:#2596be
+}
+
+.center-mail{
+    color:#555
+}
+
+/*.call-btn{
+    background:#2596be;
+    color:#fff;
+    padding:10px 16px;
+    border-radius:8px;
+    text-decoration:none
+}*/
+
+
+/*hero-sec*/
+
+
+.hero {
+    background: url('https://flytickets.online/test/img/hero-bg.jpg');
+    position: relative;
+    padding: 100px 20px;
+    color: #fff;
+    height: auto !IMPORTANT;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-blend-mode: color;
+    background-color: #00000000;
+}
+.hero {
+    background: url('https://flytickets.online/test/img/hero-bg.jpg') center/cover no-repeat;
+    padding: 120px 20px;
+    position: relative;
+    color: #fff;
+    text-align: center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: #2596be4a;
+}
+
+.hero-center {
+    position: relative;
+    z-index: 2;
+    max-width: 1000px;
+    margin: auto;
+}
+
+.hero h1 {
+    font-size: 48px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    font-size: 18px;
+    opacity: 0.9;
+    margin-bottom: 30px;
+}
+
+/* SEARCH BOX */
+.search-box {
+    background: #fff;
+    color: #333;
+    padding: 40px 20px;
+    border-radius: 16px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+}
+
+/* TOP BAR */
+.trip-type {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.trip-type label {
+    margin-right: 15px;
+    font-size: 14px;
+}
+
+.trip-type select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ddd;
+}
+
+/* INPUT ROW */
+.form-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.form-row input,
+.form-row select {
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 14px;
+}
+
+/* FOOTER */
+.form-footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tags span {
+    background: #f1f1f1;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-right: 5px;
+}
+
+.form-footer button {
+    background: linear-gradient(90deg, #2596be, #2596be);
+    color: #fff;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-footer button:hover {
+    opacity: 0.9;
+}
+
+
+/*crdd-sec*/
+
+.stats-section {
+    background: #2596be0f;
+    padding: 60px 20px;
+}
+
+.stats-container {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+  max-width: 1200px;
+  margin: auto;
+  gap: 20px;
+}
+
+.stat-box {
+  flex: 1;
+}
+
+.icon {
+    font-size: 32px;
+    background: #2596be2e;
+    width: 70px;
+    height: 70px;
+    line-height: 70px;
+    border-radius: 50%;
+    margin: 0 auto 20px;
+}
+
+.stat-box h2 {
+    font-size: 20px;
+    color: #2596be;
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.stat-box p {
+    color: #00000082;
+    font-size: 14px;
+}
+
+
+/*policy-secc*/
+.policy-section {
+    background: #2596be0f;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+.heading {
+    font-size: 32px;
+    color: #2596be;
+    margin-bottom: 20px;
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.tab {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    background: transparent;
+    color: #2596becc;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.tab.active {
+    background: #2596be;
+    color: #fff;
+}
+
+.tab-content {
+  display: none;
+  max-width: 1100px;
+  margin: auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: left;
+  color: #00000082;
+  line-height: 1.6;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+
+/*place-secc*/
+
+.travel-section {
+    background: #2596be0f;
+    padding: 30px 15px;
+    text-align: center;
+    padding-top: 1px;
+}
+
+.travel-section h2 {
+    font-size: 32px;
+    color: #2596be;
+    margin-bottom: 0px;
+}
+
+.sub {
+    display: block;
+    color: #00000082;
+    margin-top: 0px;
+    margin-bottom: 30px;
+}
+
+.travel-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 15px;
+}
+
+.card img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  transition: 0.4s;
+}
+
+.card:hover img {
+  transform: scale(1.08);
+}
+
+.overlay {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  padding: 20px;
+  color: #fff;
+  background: linear-gradient(to top, rgba(0,0,0,0.6), transparent);
+  text-align: left;
+}
+
+.overlay h3 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.overlay p {
+  margin: 5px 0 0;
+  font-size: 14px;
+}
+
+
+/*need-help*/
+.help-section {
+    padding: 40px 30px;
+    background-color: #2596be0f;
+}
+
+.help-container {
+    background: #2596be;
+    border-radius: 25px;
+    padding: 40px;
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    max-width: 1200px;
+    margin: auto;
+    color: #fff;
+}
+
+.help-img img {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  border: 6px solid rgba(255,255,255,0.2);
+  object-fit: cover;
+}
+
+.help-content h2 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    width: 70%;
+    margin-top: 0px;
+}
+
+.help-content p {
+    width: 60%;
+    color: #e6dff0;
+    line-height: 1.7rem;
+}
+
+.call-btn {
+    display: inline-block;
+    background: #2596be;
+    color: #fff;
+    padding: 12px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/*tesimonial-sec*/
+
+.review-section {
+    background: #2596be0f;
+    padding: 60px 15px;
+    text-align: center;
+}
+
+.review-section h2 {
+  font-size: 32px;
+  margin-bottom: 40px;
+  color: #222;
+}
+
+.review-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.review-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  text-align: center;
+  border: 1px solid #eee;
+}
+.review-card h3 {
+  font-size: 18px;
+  margin-bottom: 5px;
+}
+
+.date {
+  color: #777;
+  font-size: 14px;
+}
+
+.price {
+  margin: 15px 0;
+  color: #2596be;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.review-card button {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid #ddd;
+  background: transparent;
+  border-radius: 8px;
+  cursor: default;
+}
+
+/*footr*/
+.single-footer-widget {
+    background: #fff;
+    padding: 25px 30px;
+}
+
+.single-footer-widget h6 {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: #333;
+}
+
+.single-footer-widget p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+  margin-bottom: 10px;
+}
+
+.disclaimer-list {
+  padding-left: 18px;
+  margin-top: 10px;
+}
+
+.disclaimer-list li {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+
+.footer-bottom {
+    padding-top: 15px;
+    border-top: 1px solid #ddd;
+    padding-bottom: 15px;
+}
+
+.footer-text {
+    font-size: 14px;
+    color: #777;
+    text-align: center;
+    margin: 0px;
+}
+
+.footer-text a {
+    color: #2596be;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.footer-text a:hover {
+  text-decoration: underline;
+}
+
+/*pop-up*/
+/* POPUP STYLE */
+.popup {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.popup-box {
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  width: 350px;
+  text-align: center;
+  position: relative;
+  animation: fadeIn 0.3s ease;
+}
+
+.close-btn {
+  position: absolute;
+  right: 15px;
+  top: 10px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.live {
+  color: green;
+  font-weight: 500;
+  margin-bottom: 10px;
+}
+
+.dot {
+  height: 10px;
+  width: 10px;
+  background: green;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 5px;
+}
+
+.popup-box h2 {
+  margin: 10px 0;
+}
+
+.sub-text {
+  color: #666;
+  font-size: 14px;
+}
+
+.call-btn-popup {
+  display: block;
+  margin: 20px 0;
+  background: #2d6ea3;
+  color: #fff;
+  padding: 15px;
+  border-radius: 10px;
+  text-decoration: none;
+  font-size: 18px;
+}
+
+.bottom-text {
+  font-size: 13px;
+  color: #777;
+}
+
+@keyframes fadeIn {
+  from {transform: scale(0.8); opacity:0;}
+  to {transform: scale(1); opacity:1;}
+}
+
+
+
+
+/* Mobile */
+@media (max-width: 768px) {
+
+/*hero-sec*/
+header {
+    padding: 10px 15px;
+}
+
+.hero h1 {
+    font-size: 32px;
+   margin-top: 0px;
+    margin-bottom: 0px;
+}
+.hero {
+    padding: 80px 15px;
+   
+}
+.logo {
+    font-size: 20px;
+}
+.call-btn {
+   padding: 12px 10px;
+    font-size: 14px;
+}
+
+
+.stats-section {
+  padding-bottom: 20px;
+}
+.heading {
+    font-size: 30px;
+}
+/*card-sec*/
+
+.stats-container {
+    flex-direction: column;
+}
+
+/*place-secc*/
+
+.travel-grid {
+    grid-template-columns: 1fr;
+}
+.travel-section h2 {
+    font-size: 30px;
+}
+
+/*need-help*/
+
+.help-container {
+    flex-direction: column;
+    text-align: center;
+}
+
+/*tesimonial-sec*/
+
+.review-grid {
+    grid-template-columns: 1fr;
+}
+.heading {
+    font-size: 30px;
+}
+.policy-section {
+ padding-top: 1px;
+}
+.help-container {
+    padding: 30px 10px;
+    gap: 20px;
+}
+.help-content h2 {
+    font-size: 20px;
+   width: 100%;
+}
+.help-content p {
+    width: 100%;
+}
+.help-section {
+    padding: 25px 15px;
+}
+.review-section h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+.review-section {
+   padding-top: 5px;
+}
+
+/*pop-up*/
+.popup {
+padding-left: 15px;
+    padding-right: 15px;
+}
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<!-- <div class="topbar">📞 Call Us +1 (209) 780-5928</div> -->
+
+<header>
+<div class="logo">Fly Tickets</div>
+<!-- <div class="center-mail">support@flytickets.online</div> -->
+<a href="tel:+12097805928" class="call-btn">📞 +1-209-780-5928</a>
+</header>
+
+<section class="hero">
+  <div class="hero-overlay"></div>
+
+  <div class="hero-center">
+    <h1>Book Your Flight
+Fly Tickets</h1>
+    <p>Book a flight with us and enjoy an authentic flying experience.</p>
+
+    <div class="search-box">
+
+      <!-- <div class="trip-type">
+        <label><input type="radio" checked> Round Trip</label>
+        <label><input type="radio"> One Way</label>
+
+        <select>
+          <option>Premium Economy</option>
+          <option>Business</option>
+        </select>
+      </div> -->
+
+      <div class="form-row">
+        <input type="text" placeholder="From">
+        <input type="text" placeholder="To">
+        <input type="date">
+        <input type="date">
+        <select>
+          <option>1 Adult</option>
+          <option>2 Adult</option>
+          <option>3 Adult</option>
+       <option>4 Adult</option>
+          <option>5 Adult</option>
+          <option>6 Adult</option>
+        </select>
+      </div>
+
+      <div class="form-footer">
+       <!--  <div class="tags">
+          <span>Students 25% off</span>
+          <span>Senior Citizen</span>
+          <span>Armed Forces</span>
+        </div> -->
+
+        <button>Search Flights</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="stats-section">
+  <div class="stats-container">
+
+    <div class="stat-box">
+      <div class="icon">💰</div>
+      <h2>Best Price Guarantee</h2>
+      <p>Cheap flight tickets for all destinations</p>
+    </div>
+
+    <div class="stat-box">
+      <div class="icon">🎧</div>
+      <h2>Excellent Customer Service</h2>
+      <p>Quick changes and cancellations</p>
+    </div>
+
+    <div class="stat-box">
+      <div class="icon">🔒</div>
+      <h2>Secure Booking</h2>
+      <p>Your personal information is secure</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="travel-section">
+  <h2>Trending Travel Spots</h2>
+  <p class="sub">Uncover incredible airfare offers to sought-after cities around the globe</p>
+
+  <div class="travel-grid">
+
+    <div class="card">
+      <img src="https://aerofynd.com/assets/new_york_skyline_sunset-Cg8V1Ypy.webp" />
+      <div class="overlay">
+        <h3>New York</h3>
+        <p>Explore the Big Apple</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://aerofynd.com/assets/new_york_skyline_sunset-Cg8V1Ypy.webp" />
+      <div class="overlay">
+        <h3>Boston</h3>
+        <p>Discover Historic Charm</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://aerofynd.com/assets/new_york_skyline_sunset-Cg8V1Ypy.webp" />
+      <div class="overlay">
+        <h3>Abu Dhabi</h3>
+        <p>Experience Arabian Luxury</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://aerofynd.com/assets/new_york_skyline_sunset-Cg8V1Ypy.webp" />
+      <div class="overlay">
+        <h3>London</h3>
+        <p>Classic British Vibes</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://aerofynd.com/assets/new_york_skyline_sunset-Cg8V1Ypy.webp" />
+      <div class="overlay">
+        <h3>Paris</h3>
+        <p>City of Love</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <img src="https://aerofynd.com/assets/new_york_skyline_sunset-Cg8V1Ypy.webp" />
+      <div class="overlay">
+        <h3>San Francisco</h3>
+        <p>Golden Gate Beauty</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<section class="policy-section">
+  <h2 class="heading">Protecting Your Privacy with Flytickets</h2>
+
+  <div class="tabs">
+    <button class="tab active" onclick="openTab('privacy')">Privacy Policy</button>
+    <button class="tab" onclick="openTab('terms')">Terms of Use</button>
+  </div>
+
+  <div class="tab-content active" id="privacy">
+    <p>
+    This Policy explains how we, as a travel organization and related services company, collect and use the personal information that you, the company for which you work or are otherwise traveling on behalf of (“Company”), or third parties provide to us. Our Services (“we,” “our,” or “us”), as a control system of your private information, appreciates your privacy and are committed to complying with the terms of this Policy. We at this Platform have made it a point to protect your privacy, which includes safeguarding your personally identifiable information.
+    </p>
+    <p>
+      Please read our Data Processing Contract if you require any further details. The customer recognizes and agrees to be bound by the provisions of the Data Processing Contract by signing for a Service and agrees to be bound by that contract.
+    </p>
+  </div>
+
+  <div class="tab-content" id="terms">
+    <p>
+      Our site exists exclusively to help consumers in acquiring travel information, assessing the status of travel-related products and services, making lawful bookings, or otherwise doing business with travel providers, and for no other reasons. Unless otherwise specified, the following Terms & Conditions govern the use of the Site. The use of the Site, whether to review information, to book travel reservations or for any purpose, constitutes your agreement to and acceptance of these Terms & Conditions, which govern any travel reservations you make with us. We ask that you refrain from using the Site or making travel arrangements with us if you do not agree with any of the terms and conditions set out above.
+    </p>
+    <p>
+      The platform grants the Customer permission to see the material that is made accessible on its website. In no case is it permissible for the customer to copy or reproduce any information gained from the website, whether it be in print, visual, or electronic form. Nor is it permitted for the customer to do derivative works from, transfer, or sell any information received from the website.
+    </p>
+  </div>
+</section>
+
+
+<section class="help-section">
+  <div class="help-container">
+
+    <div class="help-img">
+      <img src="https://flytickets.online/test/img/about-img.jpg" />
+    </div>
+
+    <div class="help-content">
+      <h2>Need Help Booking Your Trip? Talk to Our Travel Expert We’ll Assist You Instantly</h2>
+      <p>
+        Get the best flight deals and instant support for your travel plans. Call us now and our expert team will help you with booking, changes, and all your travel needs.
+      </p>
+
+      <!-- <span class="sub">Available 24/7 to assist you</span> -->
+
+      <a href="tel:+12097805928" class="call-btn">
+        📞 Call Now (209) 780-5928
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<section class="review-section">
+  <h2>What Our Customers Say</h2>
+
+  <div class="review-grid">
+
+    <div class="review-card">
+      <div class="icon">⭐</div>
+      <h3>Excellent Service</h3>
+      <p class="date">★★★★★</p>
+      <p class="price">Great service! Got my tickets instantly.</p>
+      <button>- Rahul Sharma</button>
+    </div>
+
+    <div class="review-card">
+      <div class="icon">⭐</div>
+      <h3>Highly Recommended</h3>
+      <p class="date">★★★★★</p>
+      <p class="price">Very helpful support team. Highly recommended!</p>
+      <button>- Priya Verma</button>
+    </div>
+
+    <div class="review-card">
+      <div class="icon">⭐</div>
+      <h3>Best Experience</h3>
+      <p class="date">★★★★★</p>
+      <p class="price">Best prices I found online. Smooth booking.</p>
+      <button>- Aman Gupta</button>
+    </div>
+
+  </div>
+</section>
+
+
+<footer class="footer-area section-gap">
+  <div class="container">
+
+    <div class="row">
+      <div class="col-lg-12">
+        <div class="single-footer-widget">
+          
+          <h6>Disclaimer</h6>
+
+          <p>
+            This website <strong>Flyickets.online</strong> is operated by Shivam, an independent travel agency.
+          </p>
+
+          <p>
+            Flytickets acts as an intermediary between customers and airlines for bookings, changes, and cancellations. We are not the airline.
+          </p>
+
+          <p>
+           We are NOT affiliated with any airline including American Airlines, Delta, United, Southwest, JetBlue, Spirit, Frontier, Alaska, etc. All airline names, logos, and trademarks belong to their respective owners.
+          </p>
+
+          <h6 class="mt-3">Important Information</h6>
+
+          <ul class="disclaimer-list">
+            <li>We collect only essential data securely.</li>
+            <li>Flight details may vary and are not guaranteed.</li>
+            <li>Bookings follow airline policies.</li>
+            <li>Prices may include service charges.</li>
+            <li>Changes may include additional fees.</li>
+            <li>We are not responsible for flight delays or cancellations.</li>
+          </ul>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="row footer-bottom d-flex justify-content-between align-items-center">
+      <p class="col-lg-8 col-sm-12 footer-text m-0">
+        Copyright ©<script>document.write(new Date().getFullYear());</script> 
+        All rights reserved | 
+        <a href="https://flytickets.online/" target="_blank">Fly Tickets</a>
+      </p>
+    </div>
+
+  </div>
+</footer>
+
+<!-- POPUP -->
+<div id="callPopup" class="popup">
+  <div class="popup-box">
+    <span class="close-btn" onclick="closePopup()">×</span>
+
+    <p class="live"><span class="dot"></span> Agent is Live</p>
+
+    <h2>Talk to Our Travel Expert</h2>
+    <p class="sub-text">Get instant flights deals & best prices in seconds</p>
+
+    <a href="tel:+12097805928" class="call-btn-popup">
+      📞 +1-209-780-5928
+    </a>
+
+    <p class="bottom-text">Available 24×7 • No waiting • Instant assistance</p>
+  </div>
+</div>
+
+
+
+<script>
+function openTab(tabId) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(el => el.classList.remove('active'));
+
+  document.getElementById(tabId).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+
+<script>
+
+// open popup
+function showPopup() {
+  document.getElementById("callPopup").style.display = "flex";
+}
+
+// close popup
+function closePopup() {
+  document.getElementById("callPopup").style.display = "none";
+}
+
+// 1. Page load pe show
+window.onload = function() {
+  showPopup();
+};
+
+// 2. Har 2 sec me auto show
+setInterval(function() {
+  showPopup();
+}, 120000);
+
+// 3. Search button click pe popup
+document.querySelector(".form-footer button").addEventListener("click", function(e){
+  e.preventDefault(); // form submit stop
+  showPopup();
+});
+
+
+</script>
+
+</body>
+</html>
